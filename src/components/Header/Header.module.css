@@ -58,3 +58,16 @@
     justify-content: center;
   }
 }
+
+.nav a.activeLink {
+  color: #f1bad1;
+  font-weight: 800;
+}
+
+.nav a {
+  transition: color 0.2s ease;
+}
+
+.nav a:hover {
+  color: #f1bad1;
+}
