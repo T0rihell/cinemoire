@@ -1,0 +1,158 @@
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 30px;
+  border: 1px solid var(--cm-border);
+  border-radius: 20px;
+  background: var(--cm-surface);
+  box-shadow: 0 16px 40px #00000025;
+}
+
+.header h2 {
+  margin: 0 0 10px;
+  font-size: 23px;
+  color: var(--cm-text);
+}
+
+.header p {
+  margin: 0;
+  color: var(--cm-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.field label {
+  color: #eddae3;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.field small {
+  color: var(--cm-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.select,
+.timeInput {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid #665569;
+  border-radius: 12px;
+  outline: none;
+  background: var(--cm-surface-raised);
+  color: var(--cm-text);
+  font: inherit;
+}
+
+.select:focus-visible,
+.timeInput:focus-visible {
+  border-color: var(--cm-primary);
+  outline: 2px solid #bd648650;
+}
+
+.select {
+  cursor: pointer;
+}
+
+.timeInput {
+  color-scheme: dark;
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.labelRow strong {
+  color: #e9a5c1;
+  font-size: 14px;
+}
+
+.range {
+  width: 100%;
+  accent-color: var(--cm-primary);
+  cursor: pointer;
+}
+
+.rangeLabels {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--cm-muted);
+  font-size: 12px;
+}
+
+.checkboxRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid var(--cm-border);
+  border-radius: 12px;
+  background: var(--cm-surface-raised);
+  color: var(--cm-text);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.checkboxRow input {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  accent-color: var(--cm-primary);
+}
+
+.twoColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.generateButton {
+  min-height: 52px;
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--cm-primary);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 180ms,
+    transform 180ms;
+}
+
+.generateButton:hover:not(:disabled) {
+  background: var(--cm-primary-hover);
+  transform: translateY(-2px);
+}
+
+.generateButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .form {
+    padding: 22px 18px;
+  }
+
+  .twoColumns {
+    grid-template-columns: 1fr;
+  }
+}

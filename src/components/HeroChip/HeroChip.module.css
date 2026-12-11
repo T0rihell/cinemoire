@@ -1,0 +1,40 @@
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+
+  width: max-content;
+  max-width: 100%;
+
+  gap: 9px;
+  padding: 9px 16px;
+
+  border: 1px solid #a76b86;
+  border-radius: 999px;
+
+  background: rgba(125, 55, 90, 0.12);
+
+  color: #f1c8d9;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.icon {
+  color: #e6a3bf;
+  font-size: 19px;
+  line-height: 1;
+}
+
+@media (max-width: 550px) {
+  .chip {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .icon {
+    font-size: 16px;
+  }
+}

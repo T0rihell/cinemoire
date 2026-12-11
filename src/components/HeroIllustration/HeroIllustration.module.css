@@ -1,0 +1,425 @@
+
+.wrapper {
+  position: relative;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+  min-height: 510px;
+  isolation: isolate;
+}
+
+/* Фонове світіння */
+
+.glow {
+  position: absolute;
+  z-index: -1;
+
+  width: 470px;
+  height: 470px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(197, 100, 144, 0.35) 0%,
+    rgba(126, 51, 89, 0.15) 40%,
+    transparent 72%
+  );
+
+  filter: blur(28px);
+  pointer-events: none;
+}
+
+/* Основна кінострічка */
+
+.filmStrip {
+  position: relative;
+  z-index: 2;
+
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 22px;
+  gap: 9px;
+
+  width: min(320px, 78%);
+  padding: 17px 10px;
+
+  border: 1px solid #74536b;
+  border-radius: 14px;
+
+  background: linear-gradient(
+    160deg,
+    #312330 0%,
+    #151118 55%,
+    #251a26 100%
+  );
+
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.48),
+    0 0 35px rgba(211, 119, 158, 0.12);
+
+  transform: rotate(8deg);
+}
+
+/* Отвори кіноплівки */
+
+.holes {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  gap: 12px;
+}
+
+.holes span {
+  display: block;
+
+  width: 12px;
+  height: 22px;
+
+  border-radius: 3px;
+  background: #09080d;
+
+  box-shadow:
+    inset 0 1px 2px #00000090,
+    0 0 0 1px #ffffff12;
+}
+
+/* Кадри */
+
+.frames {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  min-width: 0;
+}
+
+.frame {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+
+  width: 100%;
+  height: 126px;
+  overflow: hidden;
+
+  border: 1px solid #c28ca84d;
+  border-radius: 6px;
+
+  box-shadow: inset 0 0 25px #00000035;
+}
+
+/* Перший кадр */
+
+.frameOne {
+  background:
+    radial-gradient(
+      circle at 75% 22%,
+      #edb4cb 0%,
+      #bf6a91 18%,
+      transparent 45%
+    ),
+    linear-gradient(
+      145deg,
+      #b45f84 0%,
+      #60324e 55%,
+      #1e1628 100%
+    );
+}
+
+.frameDecoration {
+  position: absolute;
+  right: 25px;
+  top: 6px;
+
+  color: #ffe3f0a8;
+  font-size: 70px;
+}
+
+/* Другий кадр */
+
+.frameTwo {
+  background:
+    radial-gradient(
+      ellipse at 50% 2%,
+      #e4a8c4 0%,
+      #9b587d 30%,
+      transparent 70%
+    ),
+    linear-gradient(
+      135deg,
+      #4c304f,
+      #171525
+    );
+}
+
+.frameTwo::before {
+  content: "";
+  position: absolute;
+
+  width: 170px;
+  height: 170px;
+
+  left: 50%;
+  top: -80px;
+
+  transform: translateX(-50%);
+
+  border: 1px solid #ffe4f055;
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 20px #ffffff08,
+    0 0 0 42px #ffffff07;
+}
+
+/* Третій кадр */
+
+.frameThree {
+  background:
+    radial-gradient(
+      ellipse at 75% 15%,
+      #d99db5 0%,
+      transparent 48%
+    ),
+    linear-gradient(
+      145deg,
+      #793e62,
+      #302036 65%,
+      #17121d
+    );
+}
+
+.frameStars {
+  position: absolute;
+  top: 7px;
+  right: 15px;
+
+  color: #f2cbdd;
+  font-size: 25px;
+  letter-spacing: 5px;
+}
+
+/* Текст усередині кадрів */
+
+.frameContent {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  width: 100%;
+  padding: 14px;
+
+  background: linear-gradient(
+    to top,
+    #110e1fbb,
+    transparent
+  );
+}
+
+.frameNumber {
+  margin-bottom: 5px;
+
+  color: #f9d5e6;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.frameTitle {
+  color: #fff7fb;
+  font-size: clamp(15px, 1.5vw, 19px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+}
+
+.frameSubtitle {
+  margin-top: 5px;
+
+  color: #f8d7e7;
+  font-size: 10px;
+  letter-spacing: 0.02em;
+}
+
+/* Кінокотушка на задньому плані */
+
+.filmReel {
+  position: absolute;
+  z-index: 0;
+
+  right: 2%;
+  bottom: 2%;
+
+  width: 170px;
+  height: 170px;
+
+  border: 12px solid #b77a9945;
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle at center,
+      #231926 0 15px,
+      #bb819e 16px 20px,
+      transparent 21px
+    ),
+    radial-gradient(
+      circle at 50% 23%,
+      #130f17 0 23px,
+      transparent 24px
+    ),
+    radial-gradient(
+      circle at 77% 50%,
+      #130f17 0 23px,
+      transparent 24px
+    ),
+    radial-gradient(
+      circle at 50% 77%,
+      #130f17 0 23px,
+      transparent 24px
+    ),
+    radial-gradient(
+      circle at 23% 50%,
+      #130f17 0 23px,
+      transparent 24px
+    ),
+    #624159;
+
+  opacity: 0.75;
+
+  box-shadow:
+    0 15px 40px #00000080,
+    0 0 30px #bd648625;
+}
+
+.reelCenter {
+  position: absolute;
+  inset: 50%;
+
+  width: 22px;
+  height: 22px;
+
+  transform: translate(-50%, -50%);
+
+  border: 5px solid #d6a2b9;
+  border-radius: 50%;
+  background: #241924;
+}
+
+/* Декоративні зірки */
+
+.sparkleOne,
+.sparkleTwo,
+.sparkleThree {
+  position: absolute;
+  color: #e6a6c2;
+  pointer-events: none;
+}
+
+.sparkleOne {
+  top: 8%;
+  right: 12%;
+  font-size: 34px;
+}
+
+.sparkleTwo {
+  left: 5%;
+  bottom: 13%;
+  font-size: 46px;
+  opacity: 0.8;
+}
+
+.sparkleThree {
+  right: 7%;
+  top: 44%;
+  font-size: 19px;
+}
+
+/* Адаптивне оформлення */
+
+@media (max-width: 1100px) {
+  .wrapper {
+    min-height: 430px;
+  }
+
+  .filmStrip {
+    width: min(290px, 84%);
+  }
+
+  .frame {
+    height: 112px;
+  }
+
+  .filmReel {
+    width: 135px;
+    height: 135px;
+  }
+}
+
+@media (max-width: 850px) {
+  .wrapper {
+    min-height: 390px;
+    max-width: 500px;
+  }
+
+  .filmStrip {
+    width: 280px;
+    transform: rotate(5deg);
+  }
+
+  .filmReel {
+    right: 5%;
+    bottom: 0;
+  }
+}
+
+@media (max-width: 550px) {
+  .wrapper {
+    min-height: 350px;
+  }
+
+  .filmStrip {
+    width: 240px;
+    grid-template-columns:
+      16px minmax(0, 1fr) 16px;
+    gap: 6px;
+    padding: 12px 7px;
+  }
+
+  .holes span {
+    width: 9px;
+    height: 17px;
+  }
+
+  .frame {
+    height: 95px;
+  }
+
+  .frameContent {
+    padding: 10px;
+  }
+
+  .frameTitle {
+    font-size: 14px;
+  }
+
+  .frameSubtitle {
+    font-size: 9px;
+  }
+
+  .filmReel {
+    width: 110px;
+    height: 110px;
+    border-width: 8px;
+  }
+
+  .sparkleOne {
+    right: 5%;
+  }
+}

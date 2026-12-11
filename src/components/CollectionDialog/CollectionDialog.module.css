@@ -1,0 +1,179 @@
+
+.dialogPaper {
+  background: var(--cm-surface);
+  background-image: none;
+  border: 1px solid var(--cm-border);
+  border-radius: 20px;
+  color: var(--cm-text);
+}
+
+.dialogTitle {
+  padding: 26px 28px 8px;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.dialogContent {
+  padding: 12px 28px 18px;
+}
+
+.subtitle {
+  margin: 0 0 26px;
+  color: var(--cm-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 20px;
+}
+
+.field label {
+  color: #e7d6df;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  border: 1px solid #665569;
+  border-radius: 12px;
+  padding: 13px 14px;
+  background: var(--cm-surface-raised);
+  color: var(--cm-text);
+  font: inherit;
+  outline: none;
+}
+
+.input:focus,
+.textarea:focus {
+  border-color: var(--cm-primary);
+  box-shadow: 0 0 0 2px #bd648630;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: #a89ba8;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.movieSection {
+  padding-top: 18px;
+  border-top: 1px solid var(--cm-border);
+}
+
+.sectionHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.sectionHeading h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.sectionHeading span {
+  font-size: 13px;
+  color: #e4a2bd;
+}
+
+.movieList {
+  list-style: none;
+  margin: 15px 0 0;
+  padding: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid var(--cm-border);
+  border-radius: 12px;
+}
+
+.movieList li + li {
+  border-top: 1px solid var(--cm-border);
+}
+
+.movieOption {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 15px;
+  cursor: pointer;
+  transition: background 160ms;
+}
+
+.movieOption:hover {
+  background: #372938;
+}
+
+.movieOption input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--cm-primary);
+  cursor: pointer;
+}
+
+.movieInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.movieInfo strong {
+  font-size: 14px;
+}
+
+.movieInfo small {
+  color: var(--cm-muted);
+}
+
+.emptyMovies {
+  margin: 18px 0;
+  color: var(--cm-muted);
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.error {
+  color: #ff9fae;
+  font-size: 14px;
+  margin: 18px 0 0;
+}
+
+.actions {
+  padding: 15px 28px 26px;
+  gap: 10px;
+}
+
+.cancelButton,
+.saveButton {
+  text-transform: none;
+}
+
+.saveButton {
+  padding: 10px 23px;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .dialogTitle {
+    padding: 22px 18px 8px;
+  }
+
+  .dialogContent {
+    padding: 12px 18px;
+  }
+
+  .actions {
+    padding: 12px 18px 20px;
+  }
+}

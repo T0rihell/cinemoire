@@ -1,0 +1,168 @@
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 18px;
+  background:
+    radial-gradient(
+      ellipse at 75% 15%,
+      #56283f 0%,
+      transparent 55%
+    ),
+    var(--cm-background);
+}
+
+.formCard {
+  width: 100%;
+  max-width: 480px;
+  padding: 40px;
+  background: var(--cm-surface);
+  border: 1px solid var(--cm-border);
+  border-radius: 22px;
+  box-shadow: 0 25px 80px #0005;
+}
+
+.brand {
+  display: inline-block;
+  margin-bottom: 35px;
+  text-decoration: none;
+  color: #edb5cb;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.eyebrow {
+  color: #d793ad;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.formCard h1 {
+  margin: 12px 0;
+  font-size: clamp(26px, 4vw, 35px);
+  line-height: 1.2;
+}
+
+.intro {
+  margin: 0;
+  color: var(--cm-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+  margin-top: 32px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.field label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ecdce5;
+}
+
+.field input {
+  width: 100%;
+  min-width: 0;
+  height: 49px;
+  padding: 0 14px;
+  border: 1px solid #665569;
+  border-radius: 11px;
+  outline: none;
+  background: var(--cm-surface-raised);
+  color: var(--cm-text);
+  font: inherit;
+}
+
+.field input:focus {
+  border-color: var(--cm-primary);
+  box-shadow: 0 0 0 3px #bd64862b;
+}
+
+.passwordRow {
+  display: flex;
+  position: relative;
+}
+
+.passwordRow input {
+  padding-right: 92px;
+}
+
+.showButton {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  color: #e9a8c2;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.submitButton {
+  min-height: 51px;
+  padding: 12px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--cm-primary);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.submitButton:hover:not(:disabled) {
+  background: var(--cm-primary-hover);
+}
+
+.submitButton:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.error {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #9d4d64;
+  border-radius: 10px;
+  color: #ffd1db;
+  background: #42212f;
+  font-size: 13px;
+}
+
+.switchPage {
+  margin: 28px 0 0;
+  text-align: center;
+  color: var(--cm-muted);
+  font-size: 13px;
+}
+
+.switchPage a {
+  color: #efb1cb;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.switchPage a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 520px) {
+  .formCard {
+    padding: 28px 20px;
+  }
+}

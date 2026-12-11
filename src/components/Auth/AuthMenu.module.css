@@ -1,0 +1,39 @@
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.userName {
+  max-width: 140px;
+  color: #edc7d7;
+  font-size: 14px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.loginLink,
+.logoutButton {
+  padding: 9px 16px;
+  border: 1px solid #a86b86;
+  border-radius: 10px;
+  background: transparent;
+  color: #f1bed2;
+  font: inherit;
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.loginLink:hover,
+.logoutButton:hover {
+  background: #4a2b3e;
+}
+
+.logoutButton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

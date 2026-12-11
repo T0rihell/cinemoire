@@ -1,68 +1,136 @@
-import Image from "next/image";
+
+import Link from "next/link";
+
+import Header from "@/components/Header/Header";
+import HeroChip from "@/components/HeroChip/HeroChip";
+import HeroIllustration from "@/components/HeroIllustration/HeroIllustration";
+
 import styles from "./page.module.css";
 
 export default function Home() {
   return (
     <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
+      <Header />
+
+      <main>
+        <section className={styles.hero}>
+          {/* Ліва колонка: текст і кнопка */}
+          <div className={styles.heroContent}>
+            <HeroChip />
+
+            <h1 className={styles.title}>
+              Твоя історія.
+              <br />
+              <span>Твоє кіно.</span>
+            </h1>
+
+            <p className={styles.description}>
+              Зберігай улюблені фільми, керуй
+              персональною колекцією та створюй
+              кінопідбірки для будь-якого настрою.
+            </p>
+
+            <div className={styles.heroActions}>
+              <Link
+                href="/movies"
+                className={styles.primaryLink}
+              >
+                Перейти до фільмотеки
+              </Link>
+
+              <Link
+                href="/movie-night"
+                className={styles.secondaryLink}
+              >
+                Мій кіновечір
+              </Link>
+            </div>
+          </div>
+
+          {/* Права колонка: декоративна кінострічка */}
+          <div className={styles.heroVisual}>
+            <HeroIllustration />
+          </div>
+        </section>
+
+        <section className={styles.features}>
+          <div className={styles.featuresHeading}>
+            <span className={styles.eyebrow}>
+              DISCOVER CINÉMOIRE
+            </span>
+
+            <h2>
+              Усе улюблене — в одному місці
+            </h2>
+
+            <p>
+              Створи власний кінематографічний
+              світ, де кожен фільм має свою історію.
+            </p>
+          </div>
+
+          <div className={styles.featureGrid}>
+            <Link
+              href="/movies"
+              className={styles.featureCard}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
+              <span className={styles.featureIcon}>
+                🎬
+              </span>
+
+              <h3>Моя фільмотека</h3>
+
+              <p>
+                Зберігай фільми, став оцінки
+                та відстежуй переглянуте.
+              </p>
+
+              <span className={styles.featureLink}>
+                Переглянути фільми
+              </span>
+            </Link>
+
+            <Link
+              href="/collections"
+              className={styles.featureCard}
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+              <span className={styles.featureIcon}>
+                💗
+              </span>
+
+              <h3>Персональні колекції</h3>
+
+              <p>
+                Об'єднуй улюблені стрічки
+                у власні тематичні добірки.
+              </p>
+
+              <span className={styles.featureLink}>
+                Мої колекції
+              </span>
+            </Link>
+
+            <Link
+              href="/movie-night"
+              className={styles.featureCard}
+            >
+              <span className={styles.featureIcon}>
+                🍿
+              </span>
+
+              <h3>Мій кіновечір</h3>
+
+              <p>
+                Довір підбір фільмів нашому
+                алгоритму й насолоджуйся кіно.
+              </p>
+
+              <span className={styles.featureLink}>
+                Створити кіновечір
+              </span>
+            </Link>
+          </div>
+        </section>
       </main>
     </div>
   );

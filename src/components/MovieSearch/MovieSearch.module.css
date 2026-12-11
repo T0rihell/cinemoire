@@ -1,0 +1,152 @@
+
+.wrapper {
+  padding: 18px;
+  border: 1px solid var(--cm-border);
+  border-radius: 14px;
+  background: #2a2230;
+}
+
+.heading {
+  margin: 0 0 6px;
+  font-size: 17px;
+  color: #f5d9e4;
+}
+
+.hint {
+  margin: 0 0 14px;
+  color: var(--cm-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.searchRow {
+  display: flex;
+  gap: 10px;
+}
+
+.searchInput {
+  min-width: 0;
+  flex: 1;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #665569;
+  border-radius: 10px;
+  background: var(--cm-surface-raised);
+  color: var(--cm-text);
+  font: inherit;
+}
+
+.searchInput::placeholder {
+  color: #ae9baa;
+}
+
+.searchInput:focus-visible,
+.resultButton:focus-visible {
+  outline: 2px solid #d993b0;
+  outline-offset: 2px;
+}
+
+.searchButton {
+  padding: 0 18px;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+  color: white;
+  background: var(--cm-primary);
+  cursor: pointer;
+}
+
+.searchButton:hover:not(:disabled) {
+  background: var(--cm-primary-hover);
+}
+
+.searchButton:disabled,
+.resultButton:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.message {
+  margin: 12px 0 0;
+  color: #e8bdce;
+  font-size: 13px;
+}
+
+.results {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  max-height: 270px;
+  overflow-y: auto;
+}
+
+.results li + li {
+  border-top: 1px solid #544353;
+}
+
+.resultButton {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--cm-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.resultButton:hover:not(:disabled) {
+  background: #382c3c;
+}
+
+.poster {
+  width: 50px;
+  height: 75px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #4a3548;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.posterImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.resultText {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.resultText strong {
+  font-size: 14px;
+}
+
+.resultText small {
+  color: var(--cm-muted);
+}
+
+.choose {
+  color: #e9a7c0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+@media (max-width: 500px) {
+  .searchRow {
+    flex-direction: column;
+  }
+
+  .searchButton {
+    min-height: 44px;
+  }
+}

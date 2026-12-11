@@ -16,6 +16,7 @@
 # next.js
 /.next/
 /out/
+/build/
 
 # production
 /build
@@ -32,6 +33,9 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+.env
+.env.*
+!.env.example
 
 # vercel
 .vercel
@@ -39,3 +43,23 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Prisma generated client
+/src/generated/prisma/
+
+# SQLite databases
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+
+# Local backups
+*.bak
+*.backup
+
+# Logs
+*.log
+
+# System files
+.DS_Store
+Thumbs.db
